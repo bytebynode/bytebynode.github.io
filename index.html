@@ -7,7 +7,7 @@
 <title>Deep Chandra – Resume</title>
 <style id="css-regular">
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#d9d9d9;color:#222;font:14px/1.5 "Open Sans","Noto Sans","Segoe UI",Roboto,Arial,sans-serif;padding:24px 12px}
+body{background:#fff;color:#222;font:14px/1.5 "Open Sans","Noto Sans","Segoe UI",Roboto,Arial,sans-serif;padding:24px 12px}
 .page{max-width:210mm;min-height:297mm;margin:auto;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) 62mm}
 main{padding:30px 22px 30px 26px}
 aside{background:#f2f2f2;padding:30px 20px}
@@ -207,12 +207,13 @@ details[open] h2::after{content:"[close]";color:var(--green)}
 .card,.tags{border-top:1px dashed var(--line);margin:0 16px;padding:14px 0 18px}
 .date{color:var(--orange);font-size:12px}
 h3{color:var(--blue);font-size:14px;margin:4px 0}
-.org{color:var(--muted)}
+.org{color:var(--muted)}.org a{color:inherit}
 .desc{margin-top:10px}
 .tags{list-style:none}
 .tags li{color:var(--green)}
 .tags li::before{content:"- ";color:var(--muted)}
 .tags li{color:#ff9bce}
+.tags li a{color:inherit}
 @media(max-width:600px){
  body{padding:12px 8px;font-size:13px}
  header{padding:22px 14px 16px}
@@ -265,11 +266,15 @@ summary:hover{background:#252d38}
 </style>
 <style>
 [hidden]{display:none!important}
-#bar{display:flex;align-items:center;gap:8px;max-width:210mm;margin:0 auto;padding:6px 10px}
-#download-pdf{margin-right:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid rgba(128,128,128,.45);border-radius:999px;background:transparent;color:inherit;font:600 12px/1 inherit;cursor:pointer;transition:background-color .2s,border-color .2s}
-#download-pdf:hover{background:rgba(128,128,128,.15)}
-#download-pdf:focus-visible{outline:2px solid #2f7de1;outline-offset:2px}
-#download-pdf svg{width:14px;height:14px;stroke:currentColor}
+#bar{display:flex;align-items:center;gap:8px;max-width:210mm;margin:0 auto;padding:6px 10px;background:transparent}
+#download-btn{margin-right:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid rgba(128,128,128,.45);border-radius:999px;background:transparent;color:inherit;font:600 12px/1 inherit;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s}
+#download-btn:hover{background:rgba(128,128,128,.15);text-decoration:none}
+#download-btn:focus-visible{outline:2px solid #2f7de1;outline-offset:2px}
+#download-btn svg{width:14px;height:14px;stroke:currentColor}
+#print-btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid rgba(128,128,128,.45);border-radius:999px;background:transparent;color:inherit;font:600 12px/1 inherit;cursor:pointer;transition:background-color .2s,border-color .2s}
+#print-btn:hover{background:rgba(128,128,128,.15)}
+#print-btn:focus-visible{outline:2px solid #2f7de1;outline-offset:2px}
+#print-btn svg{width:14px;height:14px;stroke:currentColor}
 #bar .group{display:flex;gap:2px;padding:2px;border:1px solid rgba(128,128,128,.45);border-radius:999px}
 #bar .group button{display:grid;place-items:center;width:30px;height:24px;padding:0;border:0;border-radius:999px;background:transparent;color:#80868f;cursor:pointer}
 #bar .group{position:relative;touch-action:pan-y;user-select:none;cursor:pointer}
@@ -277,10 +282,10 @@ summary:hover{background:#252d38}
 #bar .group:has(button+button[aria-pressed="true"])::before{transform:translateX(32px)}
 #bar .group button{position:relative;transition:color .25s}
 #bar .group button[aria-pressed="true"]{color:#fff}
-@media(prefers-reduced-motion:reduce){#bar .group::before,#bar .group button,#download-pdf{transition:none}}
+@media(prefers-reduced-motion:reduce){#bar .group::before,#bar .group button,#print-btn,#download-btn{transition:none}}
 #bar .group button:focus-visible{outline:2px solid #2f7de1;outline-offset:2px}
 #bar svg{width:15px;height:15px;stroke:currentColor}
-#download-pdf svg{width:14px;height:14px}
+#print-btn svg,#download-btn svg{width:14px;height:14px}
 #msg-note a,#code-msg-note a{display:inline-block;margin-top:8px;padding:6px 14px;border:1px solid currentColor;border-radius:8px;text-decoration:none}
 #msg-note a:hover,#code-msg-note a:hover{text-decoration:underline}
 @media print{#bar{display:none}}
@@ -288,7 +293,8 @@ summary:hover{background:#252d38}
 </head>
 <body>
 <nav id="bar" aria-label="Appearance">
-<button id="download-pdf" type="button" aria-label="Download PDF" title="Download PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download PDF</span></button>
+<a id="download-btn" href="https://drive.google.com/uc?export=download&id=1Y-ppBo7EivVT-xEGioXwJcxSkLLdRETi" aria-label="Resume" title="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Resume</span></a>
+<button id="print-btn" type="button" aria-label="Print" title="Print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span>Print</span></button>
 <div class="group" role="group" aria-label="Colour mode"><button id="m-light" type="button" aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></button><button id="m-dark" type="button" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg></button></div>
 <div class="group" role="group" aria-label="Style"><button id="s-regular" type="button" aria-label="Regular style" title="Regular style"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></button><button id="s-code" type="button" aria-label="Code style" title="Code style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button></div>
 </nav>
@@ -297,13 +303,13 @@ summary:hover{background:#252d38}
 <h1>Deep <b>Chandra</b></h1>
 <main>
 <div class="info"><p class="link"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><a href="https://bytebynode.github.io">bytebynode.github.io</a></p><p class="link"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:deepchandra@outlook.in">deepchandra@outlook.in</a></p><p class="link"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>India</p></div>
-<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg>Work experience</h2></summary><article><div class="years"><span>2017</span></div><div class="what"><div class="top"><div><h3>Intern, Fabrication and Characterization of Nanoscale Devices</h3><p class="org">Centre for Nanoscience and Engineering – Indian Institute of Science, Bengaluru</p></div><p class="place">Jun 2017 – Aug 2017</p></div><p class="desc">I was actively involved in the fabrication of nano-scale devices using industry-standard technologies and processes. My responsibilities extended to both in-situ and ex-situ characterization of the fabricated devices to ensure performance and reliability.</p></div></article></details>
-<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Project</h2></summary><article><div class="years"><span>2016</span><span>2015</span></div><div class="what"><div class="top"><div><h3>Vehicle Number Plate Detection, OCR - Optical Character Recognition</h3><p class="org">Birla Institute of Technology, Mesra</p></div></div><p class="desc">Worked on automatic number plate recognition, using OpenCV for plate detection and character recognition</p></div></article></details>
-<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>Education</h2></summary><article><div class="years"><span>2016</span><span>2012</span></div><div class="what"><div class="top"><div><h3>B.E. - Electronics and Communication Engineering</h3><p class="org">Birla Institute of Technology, Mesra</p></div></div></div></article></details>
-<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg>Training</h2></summary><article><div class="years"><span>2015</span></div><div class="what"><div class="top"><div><h3>Basic Techniques of Analogue Television Production and Transmission</h3><p class="org">Vocational Training, Doordarshan</p></div><p class="place">May 2015 – Jun 2015</p></div></div></article></details>
+<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg>Work experience</h2></summary><article><div class="years"><span>2017</span></div><div class="what"><div class="top"><div><h3>Intern, Fabrication and Characterization of Nanoscale Devices</h3><p class="org"><a href="https://www.cense.iisc.ac.in/" target="_blank" rel="noopener">Centre for Nanoscience and Engineering</a> – <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener">Indian Institute of Science, Bengaluru</a></p></div><p class="place">Jun 2017 – Aug 2017</p></div><p class="desc">I was actively involved in the fabrication of nano-scale devices using industry-standard technologies and processes. My responsibilities extended to both in-situ and ex-situ characterization of the fabricated devices to ensure performance and reliability.</p></div></article></details>
+<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Project</h2></summary><article><div class="years"><span>2016</span><span>2015</span></div><div class="what"><div class="top"><div><h3>Vehicle Number Plate Detection, OCR - Optical Character Recognition</h3><p class="org"><a href="https://bitmesra.ac.in/" target="_blank" rel="noopener">Birla Institute of Technology, Mesra</a></p></div></div><p class="desc">Worked on automatic number plate recognition, using OpenCV for plate detection and character recognition</p></div></article></details>
+<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>Education</h2></summary><article><div class="years"><span>2016</span><span>2012</span></div><div class="what"><div class="top"><div><h3>B.E. - Electronics and Communication Engineering</h3><p class="org"><a href="https://bitmesra.ac.in/" target="_blank" rel="noopener">Birla Institute of Technology, Mesra</a></p></div></div></div></article></details>
+<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg>Training</h2></summary><article><div class="years"><span>2015</span></div><div class="what"><div class="top"><div><h3>Basic Techniques of Analogue Television Production and Transmission</h3><p class="org">Vocational Training, <a href="https://prasarbharati.gov.in/en/doordarshan/" target="_blank" rel="noopener">Doordarshan</a></p></div><p class="place">May 2015 – Jun 2015</p></div></div></article></details>
 </main>
 <aside>
-<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z"/></svg>Skills</h2></summary><ul><li>Explaining complex concepts</li><li>Problem-solving</li><li>Creative writing</li><li>Content writing</li><li>Proofreading</li><li>Lesson planning</li><li>Teaching</li></ul></details><details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h9M17 18h3"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Tools</h2></summary><ul><li>Canva</li><li>Microsoft Office</li><li>MS Visio</li></ul></details><details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>Familiar with</h2></summary><ul><li>Programming fundamentals</li><li>Unix/Linux</li><li>Wolfram Mathematica</li></ul></details><details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>Languages</h2></summary><ul><li>Hindi</li><li>English</li></ul></details>
+<details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z"/></svg>Skills</h2></summary><ul><li>Explaining complex concepts</li><li>Problem-solving</li><li>Creative writing</li><li>Content writing</li><li>Proofreading</li><li>Lesson planning</li><li>Teaching</li></ul></details><details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h9M17 18h3"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Tools</h2></summary><ul><li>Canva</li><li>Microsoft Office</li><li>MS Visio</li></ul></details><details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>Familiar with</h2></summary><ul><li>Programming fundamentals</li><li>Unix/Linux</li><li><a href="https://www.wolfram.com/mathematica/" target="_blank" rel="noopener">Wolfram Mathematica</a></li></ul></details><details><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>Languages</h2></summary><ul><li>Hindi</li><li>English</li></ul></details>
 </aside>
 <details id="message"><summary><h2><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Drop a message</h2></summary><div class="msg">
 <p id="msg-note">The message form is not set up yet. Please <a href="mailto:deepchandra@outlook.in">send an email</a></p>
@@ -321,13 +327,13 @@ summary:hover{background:#252d38}
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>India</li>
 </ul>
 </header>
-<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg><span>Work experience</span></h2></summary><div class="card"><p class="date">Jun 2017 – Aug 2017</p><h3>Intern, Fabrication and Characterization of Nanoscale Devices</h3><p class="org">Centre for Nanoscience and Engineering – Indian Institute of Science, Bengaluru</p><p class="desc">I was actively involved in the fabrication of nano-scale devices using industry-standard technologies and processes. My responsibilities extended to both in-situ and ex-situ characterization of the fabricated devices to ensure performance and reliability.</p></div></details>
-<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><rect x="7" y="9" width="10" height="6" rx="1"/></svg><span>Project</span></h2></summary><div class="card"><p class="date">2015 - 2016</p><h3>Vehicle Number Plate Detection, OCR - Optical Character Recognition</h3><p class="org">Birla Institute of Technology, Mesra</p><p class="desc">Worked on automatic number plate recognition, using OpenCV for plate detection and character recognition</p></div></details>
-<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg><span>Education</span></h2></summary><div class="card"><p class="date">2012 - 2016</p><h3>B.E. - Electronics and Communication Engineering</h3><p class="org">Birla Institute of Technology, Mesra</p></div></details>
-<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg><span>Training</span></h2></summary><div class="card"><p class="date">May 2015 – Jun 2015</p><h3>Basic Techniques of Analogue Television Production and Transmission</h3><p class="org">Vocational Training, Doordarshan</p></div></details>
+<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg><span>Work experience</span></h2></summary><div class="card"><p class="date">Jun 2017 – Aug 2017</p><h3>Intern, Fabrication and Characterization of Nanoscale Devices</h3><p class="org"><a href="https://www.cense.iisc.ac.in/" target="_blank" rel="noopener">Centre for Nanoscience and Engineering</a> – <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener">Indian Institute of Science, Bengaluru</a></p><p class="desc">I was actively involved in the fabrication of nano-scale devices using industry-standard technologies and processes. My responsibilities extended to both in-situ and ex-situ characterization of the fabricated devices to ensure performance and reliability.</p></div></details>
+<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><rect x="7" y="9" width="10" height="6" rx="1"/></svg><span>Project</span></h2></summary><div class="card"><p class="date">2015 - 2016</p><h3>Vehicle Number Plate Detection, OCR - Optical Character Recognition</h3><p class="org"><a href="https://bitmesra.ac.in/" target="_blank" rel="noopener">Birla Institute of Technology, Mesra</a></p><p class="desc">Worked on automatic number plate recognition, using OpenCV for plate detection and character recognition</p></div></details>
+<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg><span>Education</span></h2></summary><div class="card"><p class="date">2012 - 2016</p><h3>B.E. - Electronics and Communication Engineering</h3><p class="org"><a href="https://bitmesra.ac.in/" target="_blank" rel="noopener">Birla Institute of Technology, Mesra</a></p></div></details>
+<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg><span>Training</span></h2></summary><div class="card"><p class="date">May 2015 – Jun 2015</p><h3>Basic Techniques of Analogue Television Production and Transmission</h3><p class="org">Vocational Training, <a href="https://prasarbharati.gov.in/en/doordarshan/" target="_blank" rel="noopener">Doordarshan</a></p></div></details>
 <details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z"/></svg><span>Skills</span></h2></summary><ul class="tags"><li>Explaining complex concepts</li><li>Problem-solving</li><li>Creative writing</li><li>Content writing</li><li>Proofreading</li><li>Lesson planning</li><li>Teaching</li></ul></details>
 <details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h9M17 18h3"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><span>Tools</span></h2></summary><ul class="tags"><li>Canva</li><li>Microsoft Office</li><li>MS Visio</li></ul></details>
-<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg><span>Familiar with</span></h2></summary><ul class="tags"><li>Programming fundamentals</li><li>Unix/Linux</li><li>Wolfram Mathematica</li></ul></details>
+<details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg><span>Familiar with</span></h2></summary><ul class="tags"><li>Programming fundamentals</li><li>Unix/Linux</li><li><a href="https://www.wolfram.com/mathematica/" target="_blank" rel="noopener">Wolfram Mathematica</a></li></ul></details>
 <details><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><span>Languages</span></h2></summary><ul class="tags"><li>Hindi</li><li>English</li></ul></details>
 <details id="code-message"><summary><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Drop a message</span></h2></summary><div class="card">
 <p id="code-msg-note">The message form is not set up yet. Please <a href="mailto:deepchandra@outlook.in">send an email</a></p>
@@ -387,7 +393,7 @@ all.forEach(d=>d.querySelector('summary').addEventListener('click',()=>{
   all.forEach(o=>{if(o!==d)o.open=false;});
 }));
 addEventListener('beforeprint',()=>all.forEach(d=>d.open=true));
-$('download-pdf').addEventListener('click',()=>window.print());
+$('print-btn').addEventListener('click',()=>window.print());
 </script>
 </body>
 </html>
